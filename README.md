@@ -22,7 +22,13 @@ If both Flatpak Betterbird and Flatpak Thunderbird are installed, **Betterbird**
 - For Flatpak clients, staged copies older than 24 hours (`-mtime +0`) are automatically removed when the action runs.
 
 ## Installation
+
+### From Release `.zip`
+1. Download `betterbird-nemo-send.zip` from the Releases page.
+2. Extract it and open the extracted directory in a terminal:
 ```bash
+unzip betterbird-nemo-send.zip
+cd betterbird-nemo-send
 chmod +x install.sh
 ./install.sh
 nemo -q && nemo &
