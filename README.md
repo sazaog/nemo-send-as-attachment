@@ -1,4 +1,4 @@
-# Nemo Send as attachemnt
+# Nemo - Send as attachemnt
 
 A Nemo context-menu action to send selected files as email attachments via **Betterbird** or **Thunderbird** (Flatpak or native).
 
