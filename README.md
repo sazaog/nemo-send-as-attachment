@@ -4,6 +4,11 @@ A Nemo context-menu action to send selected files as email attachments via **Bet
 
 <img width="1495" height="611" alt="betterbird_send_as_att" src="https://github.com/user-attachments/assets/a084547a-daab-4212-a60b-9061000ac712" />
 
+## Tested On
+- **Linux Mint 27 Cinnamon**
+- **Betterbird** (Flatpak)
+- **Thunderbird** (system package / native)
+
 ## Client Detection & Priority
 For the most predictable behavior, having **only one email client installed** is recommended. If multiple clients are present, the script checks in this order:
 1. **Flatpak Betterbird** (stages files in `~/.var/app/<app_id>/cache/nemo_attach`)
