@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [ "$#" -eq 0 ]; then
+    exit 0
+fi
+
+# Provjeri je li Betterbird instaliran kao Flatpak
+if command -v flatpak >/dev/null 2>&1 && flatpak list --app --columns=application 2>/dev/null | grep -qi "betterbird"; then
+    app_id="$(flatpak list --app --columns=application | grep -i "betterbird" | head -n 1)"
+    temp_dir="$HOME/.var/app/${app_id}/cache/nemo_attach"
+    mkdir -p "$temp_dir"
+
+    # Briši privremene kopije starije od 24 sata (1 dan)
+    find "$temp_dir" -type f -mtime +0 -delete 2>/dev/null || true
+
+    uris=()
+    for f in "$@"; do
+        abs_path="$(realpath "$f")"
+        base_name="$(basename "$abs_path")"
+        dest_path="${temp_dir}/${base_name}"
+        cp -f "$abs_path" "$dest_path"
+        encoded="$(python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1]))' "$dest_path")"
+        uris+=("file://${encoded}")
+    done
+
+    joined_uris="$(IFS=,; echo "${uris[*]}")"
+    exec flatpak run "$app_id" -compose "attachment='${joined_uris}'"
+fi
+
+# Ako nije Flatpak, koristi obični Betterbird ili Thunderbird direktno
+uris=()
+for f in "$@"; do
+    abs_path="$(realpath "$f")"
+    encoded="$(python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1]))' "$abs_path")"
+    uris+=("file://${encoded}")
+done
+joined_uris="$(IFS=,; echo "${uris[*]}")"
+
+if command -v betterbird >/dev/null 2>&1; then
+    exec betterbird -compose "attachment='${joined_uris}'"
+elif command -v thunderbird >/dev/null 2>&1; then
+    exec thunderbird -compose "attachment='${joined_uris}'"
+else
+    echo "Betterbird ili Thunderbird nisu pronađeni." >&2
+    exit 1
+fi

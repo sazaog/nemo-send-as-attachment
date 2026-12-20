@@ -1,0 +1,7 @@
+[Nemo Action]
+Name=Send as attachment
+Comment=Open Betterbird (Flatpak) with selected files attached
+Exec=<send-as-attachment/nemo-send-attachment> %F
+Icon-Name=internet-mail
+Selection=notnone
+Extensions=any;
